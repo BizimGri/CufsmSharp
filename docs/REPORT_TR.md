@@ -145,7 +145,7 @@ Doğrulanan çalıştırılabilir dosyanın SHA-256 özeti:
 
 ```text
 88595cfdd142e47711c30f015f1ba33eb1260603005a2119ffd6316900a9f420  Cufsm.Cli
-52b29c000e50595c297b5b52d3c7ff4bca08d5fda26cb643a3b384ec17dffc9c  CufsmSharp-v1.0.0-osx-arm64.zip
+f5da81d05b7aa494083f92cb57dd62a558445908c756f207adcba04ddf6564c8  CufsmSharp-v1.0.0-osx-arm64.zip
 ```
 
 ZIP paketi uygulamaya ek olarak İngilizce/Türkçe README dosyalarını, proje MIT lisansını, üçüncü taraf bildirimlerini ve CUFSM/Math.NET lisans metinlerini içerir.
