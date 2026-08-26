@@ -1,0 +1,8 @@
+﻿CufsmSharp — EurocodeFunctions_V05 Main.py equivalent
+Area = 287.823794 mm2
+Ix = 69735.703486 mm4
+Iy = 836940.100355 mm4
+AXIAL local: L=107.950 mm; factor=0.22535261713539925; stress=78.873415997 MPa
+AXIAL distortional: L=317.500 mm; factor=0.35770129852332339; stress=125.195454483 MPa
+BENDING local: L=38.100 mm; factor=4.5175657747279789; stress=1581.148021155 MPa
+BENDING distortional: L=355.600 mm; factor=1.3130580542137298; stress=459.570318975 MPa

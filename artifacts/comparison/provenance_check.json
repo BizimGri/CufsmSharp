@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "chain": {
+    "eurocode_imports_vendored_pycufsm": true,
+    "vendored_version": "__version__ = \"0.1.3\"",
+    "comparison_tag": "v0.1.3",
+    "pycufsm_readme_calls_it_a_cufsm_port": true,
+    "matlab_core_functions_present": [
+      "BC_I1_5",
+      "assemble",
+      "elemprop",
+      "kglocal",
+      "klocal",
+      "stresgen",
+      "stripmain",
+      "trans"
+    ]
+  },
+  "copied_module_comparisons": [
+    {
+      "file": "__init__.py",
+      "normalised_sha256_copied": "ef2fae4b76ae8e10cb9d11365680c96be6f4446db2c621cadd84494d534a1cdc",
+      "normalised_sha256_tag": "ef2fae4b76ae8e10cb9d11365680c96be6f4446db2c621cadd84494d534a1cdc",
+      "identical_after_package_prefix_normalisation": true,
+      "matching_pycufsm_history_commit": "1d17d06834d2eaf9d2102e82208ac6c2b8647195"
+    },
+    {
+      "file": "_version.py",
+      "normalised_sha256_copied": "5c4a9bd9a8889fc7f3184ebc329878724d45b50aac47f6a6d30456beb60f7df4",
+      "normalised_sha256_tag": "5c4a9bd9a8889fc7f3184ebc329878724d45b50aac47f6a6d30456beb60f7df4",
+      "identical_after_package_prefix_normalisation": true,
+      "matching_pycufsm_history_commit": "7167318f97ddd731ae1d84ff2af373845af13b06"
+    },
+    {
+      "file": "analysis.py",
+      "normalised_sha256_copied": "c024422b4091d5306183095ccebdf946e9d83fcae861b779fd76d3161916948b",
+      "normalised_sha256_tag": "441f7a8fe6df24aeb19923acac2a216a3a1aa2f657ebd1039c64466078e66c25",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "4a480617820e6f84cb3a03f1dee47b6f0ffd1b1c"
+    },
+    {
+      "file": "analysis_p.py",
+      "normalised_sha256_copied": "0b3382d21644ca4d14f9faaac5298c41f9ff712dd58a504e3389a81291d3f6b2",
+      "normalised_sha256_tag": "fbfadd1f9d164a716c28be5c810359b99401221758cd6e1b04285725f7c93781",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "60a39a1eafecfe2c7df57f86989cdc3ee37c4857"
+    },
+    {
+      "file": "cfsm.py",
+      "normalised_sha256_copied": "70f72a1d150299224bd38918cec15621303cb5bbb4be43f0d8de402cda21e7a5",
+      "normalised_sha256_tag": "e8dd6dc03796b9a91a42b8fae77f4c1ccae131db95d50ee19c8bbe373d091df9",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "27fa31bebe20e689b07e13ec0216788694cf5bc4"
+    },
+    {
+      "file": "cutwp.py",
+      "normalised_sha256_copied": "430fcd2bca6c116e6ca9aac6efab01b894bd7493a2d7eb34d054879a431676d7",
+      "normalised_sha256_tag": "28b2dd0f423455635a65bdc21152da2976dcf2b3ba598b56ae9fffce46e3e580",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "5e61fd231a036133cf005709ab6e88fffdf228ed"
+    },
+    {
+      "file": "fsm.py",
+      "normalised_sha256_copied": "02a51579d293a6b58c07050e6ab7455aa3ef87a744b1161bbd3e9fecdcbb0698",
+      "normalised_sha256_tag": "633d06853b7b935f3e4d1bbf9973d18f447df0ffd17932500d4b93de143f4f48",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "9f1a18a6c46d49863db947e9c34d1cc1f27f7a82"
+    },
+    {
+      "file": "helpers.py",
+      "normalised_sha256_copied": "9903df08e88f75db1d87ff357f1de93511902ffb10bbcb206fbd2ee333afa23d",
+      "normalised_sha256_tag": "83cb9611166dda1b251bdea4eddcfe7af545b8a18747e4e5f1c967ec381940c9",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "7e44862b5adddb715466b662111599a1640b986b"
+    },
+    {
+      "file": "plotters.py",
+      "normalised_sha256_copied": "a77cdccb1ede64c6830547addd95c80393802949b8d2e409cd46517b67aea618",
+      "normalised_sha256_tag": "eddd4f81ef58e8f7198dab4bea940ca52c3ef07fb1097d8dad821f1afad44524",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "cd2036e60e0f4649781c4643ee3503255a095b1a"
+    },
+    {
+      "file": "preprocess.py",
+      "normalised_sha256_copied": "82f962c2dc2f439a1ba2037fb30bc1f1b0ab59a890b2f503323457850572e65c",
+      "normalised_sha256_tag": "f1e70c0cde4321737ecdfe1dccc82085b21eba312c203b4b793aa075e0e68dd9",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "5e61fd231a036133cf005709ab6e88fffdf228ed"
+    },
+    {
+      "file": "types.py",
+      "normalised_sha256_copied": "dc41c7cc672880cdc023d61283d36302d3c5df23889ef101c5216d94736f9a91",
+      "normalised_sha256_tag": "7c6557dc56a8dd194fe572d9c8c471b64b2b4ae21ed49d21a9f28d72733c7c19",
+      "identical_after_package_prefix_normalisation": false,
+      "matching_pycufsm_history_commit": "61bc20c5a1c9fb2f915366ea729ff1e676b6673e"
+    }
+  ]
+}

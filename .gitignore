@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+TestResults/
+.vs/
+.vscode/
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+*.user
+*.suo
+*.nupkg
+*.snupkg
+artifacts/.matplotlib/
+publish/
+dist/
+.DS_Store

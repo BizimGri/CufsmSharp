@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "tolerances": {
+    "signature_relative": 0.0001,
+    "signature_absolute": 1e-09,
+    "all_modes_relative": 0.0001,
+    "all_modes_absolute": 1e-08,
+    "section_relative": 1e-10,
+    "section_absolute": 1e-08,
+    "node_absolute_mm": 1e-11,
+    "stress_relative": 1e-10,
+    "stress_absolute": 1e-10
+  },
+  "failures": [],
+  "metrics": {
+    "section_properties": {
+      "count": 13,
+      "max_absolute_error": 5.960464477539063e-08,
+      "max_relative_error": 3.1506146106440636e-15,
+      "max_relative_error_including_near_zero_ixy": 0.5,
+      "passed": true
+    },
+    "section_nodes": {
+      "shape": [
+        47,
+        2
+      ],
+      "max_absolute_error_mm": 2.842170943040401e-14,
+      "tolerance_mm": 1e-11,
+      "passed": true
+    },
+    "axial": {
+      "points": 74,
+      "lengths_identical": true,
+      "signature_max_absolute_error": 8.110238129098446e-07,
+      "signature_max_relative_error": 3.37677793700685e-05,
+      "signature_rms_relative_error": 4.3214674861335145e-06,
+      "signature_passed": true,
+      "all_modes_values": 740,
+      "all_modes_max_absolute_error": 0.0025381276191183133,
+      "all_modes_max_relative_error": 3.37677793700685e-05,
+      "all_modes_passed": true,
+      "stressed_nodes_max_absolute_error": 1.1379786002407855e-15,
+      "stressed_nodes_max_relative_error": 8.921912947962938e-15,
+      "stressed_nodes_passed": true,
+      "critical_modes_passed": true
+    },
+    "bending": {
+      "points": 74,
+      "lengths_identical": true,
+      "signature_max_absolute_error": 6.626983913821105e-06,
+      "signature_max_relative_error": 4.147302206959894e-05,
+      "signature_rms_relative_error": 5.65175641368228e-06,
+      "signature_passed": true,
+      "all_modes_values": 740,
+      "all_modes_max_absolute_error": 0.09016000310657546,
+      "all_modes_max_relative_error": 5.028673811220766e-05,
+      "all_modes_passed": true,
+      "stressed_nodes_max_absolute_error": 1.4210854715202004e-14,
+      "stressed_nodes_max_relative_error": 8.921912947962938e-15,
+      "stressed_nodes_passed": true,
+      "critical_modes_passed": true
+    }
+  }
+}
