@@ -1,0 +1,235 @@
+{
+  "passed": true,
+  "tolerances": {
+    "relative": 0.0001,
+    "absolute": 1e-08
+  },
+  "matlab_provenance": {
+    "source_repository": "https://github.com/thinwalled/cufsm-git",
+    "source_release": "v5.66",
+    "source_release_url": "https://github.com/thinwalled/cufsm-git/releases/tag/v5.66",
+    "source_commit": "672e0e6dc600185a1eb17370bfce6f2be508aa3a",
+    "matlab_version": "R2025b compiled standalone",
+    "solver": "stripmain.m",
+    "execution_method": "mclFeval(stripmain) against the extracted official compiled component",
+    "execution_host": {
+      "system": "Darwin",
+      "architecture": "arm64"
+    },
+    "execution_runtime": {
+      "release": "R2025b",
+      "description": "Update 1",
+      "version": "25.2.0.3042426"
+    },
+    "compiled_component": {
+      "component_name": "CUFSMv566",
+      "mcr_version": "25.2.0",
+      "need_java": true,
+      "target_type": "1",
+      "manifest_signature": "ae1aee53dca647596bd32bca693c1273b5986575b3dfad920cabb1441d94d5f39fed6419f7e46a9d1d27bb72c633f8092a8a3bfbd9b46c0721d9032ecc162550"
+    },
+    "current_main_commit": "d16e28195d3963ee218be0768e19159b0777fdee",
+    "release_analysis_tree": "e7f1a1c5e526799ec21ee61caaef3f9989f2ed56",
+    "current_analysis_tree": "e7f1a1c5e526799ec21ee61caaef3f9989f2ed56",
+    "changed_analysis_files_since_release": [],
+    "core_analysis_changed_since_release": false,
+    "raw_result_files": {
+      "axial": {
+        "name": "matlab_result_axial.mat",
+        "sha256": "f038ddca5805c62c4d09c01da32ed7b79f23a6b88347ff796966b9dc19d7b5ff"
+      },
+      "bending": {
+        "name": "matlab_result_bending.mat",
+        "sha256": "462f4fdb9f3a077eca35559c53e8516f80b58c96a7fcf715da461b3b693f8b43"
+      }
+    },
+    "installer_archive": {
+      "name": "CUFSMv566_install.app.zip",
+      "sha256": "3969034b4b56e2a4dc96934caf4acfea9432c49ace0c5969973f459f6afe6c22"
+    }
+  },
+  "cases": {
+    "axial": {
+      "passed": true,
+      "python_vs_matlab": {
+        "lengths_identical": true,
+        "signature_shape_identical": true,
+        "signature_max_absolute_error": 6.201671817196441e-07,
+        "signature_max_relative_error": 1.4922056810017081e-05,
+        "signature_max_error_half_wavelength_in": 228.0,
+        "signature_actual_at_max_error": 0.04156105581056634,
+        "signature_matlab_at_max_error": 0.04156043564338462,
+        "signature_rms_relative_error": 2.7171718168735335e-06,
+        "signature_value_count": 74,
+        "signature_passed": true,
+        "all_modes_shape_identical": true,
+        "all_modes_max_absolute_error": 2.1761759853689e-05,
+        "all_modes_max_relative_error": 1.4922056810017081e-05,
+        "all_modes_max_error_half_wavelength_in": 228.0,
+        "all_modes_max_error_mode_number": 1,
+        "all_modes_actual_at_max_error": 0.04156105581056634,
+        "all_modes_matlab_at_max_error": 0.04156043564338462,
+        "all_modes_rms_relative_error": 1.0576079366160668e-06,
+        "all_modes_value_count": 740,
+        "all_modes_passed": true,
+        "first_two_historical_minima": [
+          [
+            4.25,
+            0.22535261712144164
+          ],
+          [
+            12.5,
+            0.3577012986083259
+          ]
+        ],
+        "matlab_first_two_historical_minima": [
+          [
+            4.25,
+            0.2253526171362597
+          ],
+          [
+            12.5,
+            0.35770129899967007
+          ]
+        ],
+        "historical_minima_identical": true,
+        "passed": true
+      },
+      "csharp_vs_matlab": {
+        "lengths_identical": true,
+        "signature_shape_identical": true,
+        "signature_max_absolute_error": 6.470935416322265e-07,
+        "signature_max_relative_error": 2.6942196342001435e-05,
+        "signature_max_error_half_wavelength_in": 300.0,
+        "signature_actual_at_max_error": 0.024018493798319836,
+        "signature_matlab_at_max_error": 0.024017846704778203,
+        "signature_rms_relative_error": 3.8668593796695375e-06,
+        "signature_value_count": 74,
+        "signature_passed": true,
+        "all_modes_shape_identical": true,
+        "all_modes_max_absolute_error": 0.002546018042266951,
+        "all_modes_max_relative_error": 2.6942196342001435e-05,
+        "all_modes_max_error_half_wavelength_in": 300.0,
+        "all_modes_max_error_mode_number": 1,
+        "all_modes_actual_at_max_error": 0.024018493798319836,
+        "all_modes_matlab_at_max_error": 0.024017846704778203,
+        "all_modes_rms_relative_error": 1.488967981521396e-06,
+        "all_modes_value_count": 740,
+        "all_modes_passed": true,
+        "first_two_historical_minima": [
+          [
+            4.25,
+            0.22535261713539925
+          ],
+          [
+            12.5,
+            0.3577012985233234
+          ]
+        ],
+        "matlab_first_two_historical_minima": [
+          [
+            4.25,
+            0.2253526171362597
+          ],
+          [
+            12.5,
+            0.35770129899967007
+          ]
+        ],
+        "historical_minima_identical": true,
+        "passed": true
+      }
+    },
+    "bending": {
+      "passed": true,
+      "python_vs_matlab": {
+        "lengths_identical": true,
+        "signature_shape_identical": true,
+        "signature_max_absolute_error": 3.6937826025651432e-06,
+        "signature_max_relative_error": 2.311591339408937e-05,
+        "signature_max_error_half_wavelength_in": 300.0,
+        "signature_actual_at_max_error": 0.15979023430460104,
+        "signature_matlab_at_max_error": 0.1597939280872036,
+        "signature_rms_relative_error": 3.2531235909855703e-06,
+        "signature_value_count": 74,
+        "signature_passed": true,
+        "all_modes_shape_identical": true,
+        "all_modes_max_absolute_error": 0.4791110329097137,
+        "all_modes_max_relative_error": 2.4017938525627756e-05,
+        "all_modes_max_error_half_wavelength_in": 300.0,
+        "all_modes_max_error_mode_number": 2,
+        "all_modes_actual_at_max_error": 1.282309544911988,
+        "all_modes_matlab_at_max_error": 1.282340344083541,
+        "all_modes_rms_relative_error": 1.4796613406780094e-06,
+        "all_modes_value_count": 740,
+        "all_modes_passed": true,
+        "first_two_historical_minima": [
+          [
+            1.5,
+            4.51756577468785
+          ],
+          [
+            14.0,
+            1.3130580498279678
+          ]
+        ],
+        "matlab_first_two_historical_minima": [
+          [
+            1.5,
+            4.517565774721866
+          ],
+          [
+            14.0,
+            1.3130580530728002
+          ]
+        ],
+        "historical_minima_identical": true,
+        "passed": true
+      },
+      "csharp_vs_matlab": {
+        "lengths_identical": true,
+        "signature_shape_identical": true,
+        "signature_max_absolute_error": 2.933201311255962e-06,
+        "signature_max_relative_error": 1.8356149988723222e-05,
+        "signature_max_error_half_wavelength_in": 300.0,
+        "signature_actual_at_max_error": 0.15979686128851486,
+        "signature_matlab_at_max_error": 0.1597939280872036,
+        "signature_rms_relative_error": 2.661098996352053e-06,
+        "signature_value_count": 74,
+        "signature_passed": true,
+        "all_modes_shape_identical": true,
+        "all_modes_max_absolute_error": 0.5139148356975056,
+        "all_modes_max_relative_error": 2.6267591802795267e-05,
+        "all_modes_max_error_half_wavelength_in": 300.0,
+        "all_modes_max_error_mode_number": 2,
+        "all_modes_actual_at_max_error": 1.2823740280762517,
+        "all_modes_matlab_at_max_error": 1.282340344083541,
+        "all_modes_rms_relative_error": 1.474087594454532e-06,
+        "all_modes_value_count": 740,
+        "all_modes_passed": true,
+        "first_two_historical_minima": [
+          [
+            1.5,
+            4.517565774727979
+          ],
+          [
+            14.0,
+            1.3130580542137298
+          ]
+        ],
+        "matlab_first_two_historical_minima": [
+          [
+            1.5,
+            4.517565774721866
+          ],
+          [
+            14.0,
+            1.3130580530728002
+          ]
+        ],
+        "historical_minima_identical": true,
+        "passed": true
+      }
+    }
+  }
+}

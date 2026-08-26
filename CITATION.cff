@@ -4,7 +4,7 @@ title: "CufsmSharp"
 type: software
 authors:
   - name: "CufsmSharp contributors"
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-08-26
 url: "https://github.com/BizimGri/CufsmSharp"
 repository-code: "https://github.com/BizimGri/CufsmSharp"

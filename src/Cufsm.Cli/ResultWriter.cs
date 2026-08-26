@@ -42,6 +42,17 @@ internal static class ResultWriter
                 e_mpa = result.Material.ElasticModulusMpa,
                 poisson = result.Material.PoissonRatio,
             },
+            finite_strip = new
+            {
+                elastic_modulus_ksi = FiniteStripSolver.ElasticModulusKsi,
+                poisson_ratio = FiniteStripSolver.PoissonRatio,
+                shear_modulus_ksi = FiniteStripSolver.ElasticModulusKsi /
+                    (2.0 * (1.0 + FiniteStripSolver.PoissonRatio)),
+                boundary_condition = FiniteStripSolver.BoundaryCondition,
+                longitudinal_terms_per_length = new[] { FiniteStripSolver.LongitudinalTerm },
+                eigenvalue_count = FiniteStripSolver.EigenvaluesToKeep,
+                half_wavelength_unit = "in",
+            },
             section = new
             {
                 type = "lipped C",

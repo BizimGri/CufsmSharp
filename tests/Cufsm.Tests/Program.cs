@@ -22,11 +22,26 @@ internal static class Program
                 new Material("S350", 350, 420),
                 new CSectionInput(140, 45, 10, 1.2, 2.5, 270));
 
+            VerifyFiniteStripDefinition(reference);
             VerifySection(reference, result.Section);
             var referenceCases = reference.GetProperty("cases").EnumerateArray()
                 .ToDictionary(item => item.GetProperty("case").GetString()!, StringComparer.Ordinal);
             var axialError = VerifyCase(referenceCases["AXIAL"], result.Axial);
             var bendingError = VerifyCase(referenceCases["BENDING"], result.Bending);
+
+            double? matlabAxialError = null;
+            double? matlabBendingError = null;
+            if (args.Length > 1)
+            {
+                using var matlabDocument = JsonDocument.Parse(File.ReadAllText(args[1]));
+                var matlabReference = matlabDocument.RootElement;
+                VerifyMatlabProvenance(matlabReference);
+                VerifyFiniteStripDefinition(matlabReference);
+                var matlabCases = matlabReference.GetProperty("cases").EnumerateArray()
+                    .ToDictionary(item => item.GetProperty("case").GetString()!, StringComparer.Ordinal);
+                matlabAxialError = VerifyCurveAndModes(matlabCases["AXIAL"], result.Axial);
+                matlabBendingError = VerifyCurveAndModes(matlabCases["BENDING"], result.Bending);
+            }
 
             Console.WriteLine("PASS — C# finite-strip regression suite");
             Console.WriteLine(string.Create(
@@ -35,12 +50,90 @@ internal static class Program
             Console.WriteLine(string.Create(
                 CultureInfo.InvariantCulture,
                 $"BENDING max relative signature error: {bendingError:E6}"));
+            if (matlabAxialError.HasValue && matlabBendingError.HasValue)
+            {
+                Console.WriteLine(string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"MATLAB AXIAL max relative signature error: {matlabAxialError.Value:E6}"));
+                Console.WriteLine(string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"MATLAB BENDING max relative signature error: {matlabBendingError.Value:E6}"));
+            }
             return 0;
         }
         catch (Exception exception)
         {
             Console.Error.WriteLine($"FAIL — {exception.Message}");
             return 1;
+        }
+    }
+
+    private static void VerifyMatlabProvenance(JsonElement reference)
+    {
+        var provenance = reference.GetProperty("provenance");
+        if (!string.Equals(
+                provenance.GetProperty("source_release").GetString(),
+                "v5.66",
+                StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("MATLAB reference is not from CUFSM v5.66.");
+        }
+
+        if (!string.Equals(
+                provenance.GetProperty("solver").GetString(),
+                "stripmain.m",
+                StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("MATLAB reference was not produced by stripmain.m.");
+        }
+
+        if (provenance.GetProperty("core_analysis_changed_since_release").GetBoolean())
+        {
+            throw new InvalidOperationException("CUFSM analysis/ changed after the compiled MATLAB release.");
+        }
+
+        if (!string.Equals(
+                provenance.GetProperty("release_analysis_tree").GetString(),
+                provenance.GetProperty("current_analysis_tree").GetString(),
+                StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("Compiled and current CUFSM analysis/ trees differ.");
+        }
+    }
+
+    private static void VerifyFiniteStripDefinition(JsonElement reference)
+    {
+        var definition = reference.GetProperty("input").GetProperty("finite_strip");
+        AssertClose(
+            "finite_strip.elastic_modulus_ksi",
+            definition.GetProperty("elastic_modulus_ksi").GetDouble(),
+            FiniteStripSolver.ElasticModulusKsi,
+            0,
+            0);
+        AssertClose(
+            "finite_strip.poisson_ratio",
+            definition.GetProperty("poisson_ratio").GetDouble(),
+            FiniteStripSolver.PoissonRatio,
+            0,
+            0);
+        if (definition.GetProperty("eigenvalue_count").GetInt32() != FiniteStripSolver.EigenvaluesToKeep)
+        {
+            throw new InvalidOperationException("Finite-strip eigenvalue count differs.");
+        }
+
+        if (!string.Equals(
+                definition.GetProperty("boundary_condition").GetString(),
+                FiniteStripSolver.BoundaryCondition,
+                StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("Finite-strip boundary condition differs.");
+        }
+
+        var longitudinalTerms = definition.GetProperty("longitudinal_terms_per_length")
+            .EnumerateArray().Select(item => item.GetInt32()).ToArray();
+        if (longitudinalTerms.Length != 1 || longitudinalTerms[0] != FiniteStripSolver.LongitudinalTerm)
+        {
+            throw new InvalidOperationException("Finite-strip longitudinal term differs.");
         }
     }
 
@@ -77,6 +170,54 @@ internal static class Program
     }
 
     private static double VerifyCase(JsonElement reference, SignatureCurveResult actual)
+    {
+        var maximumRelativeError = VerifyCurveAndModes(reference, actual);
+
+        var expectedNodes = reference.GetProperty("stressed_nodes").EnumerateArray().ToArray();
+        if (expectedNodes.Length != actual.StressedNodes.Count)
+        {
+            throw new InvalidOperationException($"{actual.Case}: stressed-node count differs.");
+        }
+
+        for (var index = 0; index < expectedNodes.Length; index++)
+        {
+            var values = expectedNodes[index].EnumerateArray().Select(item => item.GetDouble()).ToArray();
+            AssertClose($"{actual.Case} stress[{index}]", values[7], actual.StressedNodes[index].StressKsi, 1e-10, 1e-10);
+        }
+
+        var expectedCritical = reference.GetProperty("critical_modes").EnumerateArray().ToArray();
+        if (expectedCritical.Length != actual.CriticalModes.Count)
+        {
+            throw new InvalidOperationException($"{actual.Case}: critical-mode count differs.");
+        }
+
+        for (var index = 0; index < expectedCritical.Length; index++)
+        {
+            var expectedMode = expectedCritical[index];
+            var actualMode = actual.CriticalModes[index];
+            if (!string.Equals(expectedMode.GetProperty("mode").GetString(), actualMode.Mode, StringComparison.Ordinal))
+            {
+                throw new InvalidOperationException($"{actual.Case}: critical-mode name differs at {index}.");
+            }
+
+            AssertClose(
+                $"{actual.Case} critical length[{index}]",
+                expectedMode.GetProperty("half_wavelength_in").GetDouble(),
+                actualMode.HalfWavelengthIn,
+                0,
+                1e-12);
+            AssertClose(
+                $"{actual.Case} critical factor[{index}]",
+                expectedMode.GetProperty("load_factor").GetDouble(),
+                actualMode.LoadFactor,
+                CurveRelativeTolerance,
+                CurveAbsoluteTolerance);
+        }
+
+        return maximumRelativeError;
+    }
+
+    private static double VerifyCurveAndModes(JsonElement reference, SignatureCurveResult actual)
     {
         var expectedLengths = reference.GetProperty("lengths_in").EnumerateArray().Select(item => item.GetDouble()).ToArray();
         var expectedSignature = reference.GetProperty("signature").EnumerateArray().Select(item => item.GetDouble()).ToArray();
@@ -123,47 +264,6 @@ internal static class Program
                     CurveRelativeTolerance,
                     CurveAbsoluteTolerance);
             }
-        }
-
-        var expectedNodes = reference.GetProperty("stressed_nodes").EnumerateArray().ToArray();
-        if (expectedNodes.Length != actual.StressedNodes.Count)
-        {
-            throw new InvalidOperationException($"{actual.Case}: stressed-node count differs.");
-        }
-
-        for (var index = 0; index < expectedNodes.Length; index++)
-        {
-            var values = expectedNodes[index].EnumerateArray().Select(item => item.GetDouble()).ToArray();
-            AssertClose($"{actual.Case} stress[{index}]", values[7], actual.StressedNodes[index].StressKsi, 1e-10, 1e-10);
-        }
-
-        var expectedCritical = reference.GetProperty("critical_modes").EnumerateArray().ToArray();
-        if (expectedCritical.Length != actual.CriticalModes.Count)
-        {
-            throw new InvalidOperationException($"{actual.Case}: critical-mode count differs.");
-        }
-
-        for (var index = 0; index < expectedCritical.Length; index++)
-        {
-            var expectedMode = expectedCritical[index];
-            var actualMode = actual.CriticalModes[index];
-            if (!string.Equals(expectedMode.GetProperty("mode").GetString(), actualMode.Mode, StringComparison.Ordinal))
-            {
-                throw new InvalidOperationException($"{actual.Case}: critical-mode name differs at {index}.");
-            }
-
-            AssertClose(
-                $"{actual.Case} critical length[{index}]",
-                expectedMode.GetProperty("half_wavelength_in").GetDouble(),
-                actualMode.HalfWavelengthIn,
-                0,
-                1e-12);
-            AssertClose(
-                $"{actual.Case} critical factor[{index}]",
-                expectedMode.GetProperty("load_factor").GetDouble(),
-                actualMode.LoadFactor,
-                CurveRelativeTolerance,
-                CurveAbsoluteTolerance);
         }
 
         return maximumRelativeError;

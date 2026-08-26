@@ -17,6 +17,17 @@
       "e_mpa": 210000,
       "poisson": 0.3
     },
+    "finite_strip": {
+      "elastic_modulus_ksi": 29500,
+      "poisson_ratio": 0.3,
+      "shear_modulus_ksi": 11346.153846153846,
+      "boundary_condition": "S-S",
+      "longitudinal_terms_per_length": [
+        1
+      ],
+      "eigenvalue_count": 10,
+      "half_wavelength_unit": "in"
+    },
     "section": {
       "type": "lipped C",
       "web_mm": 140,

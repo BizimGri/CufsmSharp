@@ -164,6 +164,19 @@ def main() -> int:
                 "e_mpa": steel.E,
                 "poisson": steel.v,
             },
+            # BucklingAnalysis.py intentionally does not use steel.E here.
+            # Its finite-strip call defines an independent CUFSM material row
+            # with E=29,500 ksi and nu=0.3; keep that distinction explicit so
+            # MATLAB/C# reproductions cannot silently solve a different model.
+            "finite_strip": {
+                "elastic_modulus_ksi": 29500.0,
+                "poisson_ratio": 0.3,
+                "shear_modulus_ksi": 29500.0 / (2.0 * (1.0 + 0.3)),
+                "boundary_condition": "S-S",
+                "longitudinal_terms_per_length": [1],
+                "eigenvalue_count": 10,
+                "half_wavelength_unit": "in",
+            },
             "section": {
                 "type": "lipped C",
                 "web_mm": section.A,

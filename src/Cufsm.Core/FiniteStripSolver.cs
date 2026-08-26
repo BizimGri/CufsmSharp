@@ -6,9 +6,11 @@ namespace Cufsm.Core;
 public sealed class FiniteStripSolver
 {
     // The Python Main path uses these CUFSM material constants, independent of Material.E.
-    private const double ElasticModulusKsi = 29_500.0;
-    private const double PoissonRatio = 0.3;
-    private const int EigenvaluesToKeep = 10;
+    public const double ElasticModulusKsi = 29_500.0;
+    public const double PoissonRatio = 0.3;
+    public const int EigenvaluesToKeep = 10;
+    public const string BoundaryCondition = "S-S";
+    public const int LongitudinalTerm = 1;
 
     public (IReadOnlyList<double> Signature, IReadOnlyList<IReadOnlyList<double>> AllModes) Solve(
         IReadOnlyList<FiniteStripNode> nodes,

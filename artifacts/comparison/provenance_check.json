@@ -14,7 +14,20 @@
       "stresgen",
       "stripmain",
       "trans"
-    ]
+    ],
+    "matlab_compiled_release_vs_current": {
+      "release_tag": "v5.66",
+      "release_commit": "672e0e6dc600185a1eb17370bfce6f2be508aa3a",
+      "current_commit": "d16e28195d3963ee218be0768e19159b0777fdee",
+      "release_analysis_tree": "e7f1a1c5e526799ec21ee61caaef3f9989f2ed56",
+      "current_analysis_tree": "e7f1a1c5e526799ec21ee61caaef3f9989f2ed56",
+      "analysis_tree_identical": true,
+      "changed_analysis_files": [],
+      "release_stripmain_sha256": "94a3cef0c4200db765f339bcf3e256535fc9465a4bc159bbf6eb5f0e8eb9a828",
+      "current_stripmain_sha256": "94a3cef0c4200db765f339bcf3e256535fc9465a4bc159bbf6eb5f0e8eb9a828",
+      "stripmain_identical": true,
+      "scope_note": "The validation supplies prop/node/elem/lengths/stresses directly to stripmain, so post-release GUI/template/preprocessor changes are outside this numerical comparison."
+    }
   },
   "copied_module_comparisons": [
     {

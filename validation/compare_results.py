@@ -102,6 +102,31 @@ def main() -> int:
     failures: list[str] = []
     metrics: dict[str, object] = {}
 
+    reference_finite_strip = reference["input"]["finite_strip"]
+    candidate_finite_strip = candidate["input"]["finite_strip"]
+    finite_strip_keys = (
+        "elastic_modulus_ksi",
+        "poisson_ratio",
+        "shear_modulus_ksi",
+        "boundary_condition",
+        "longitudinal_terms_per_length",
+        "eigenvalue_count",
+        "half_wavelength_unit",
+    )
+    finite_strip_mismatches = [
+        key
+        for key in finite_strip_keys
+        if candidate_finite_strip.get(key) != reference_finite_strip.get(key)
+    ]
+    finite_strip_passed = not finite_strip_mismatches
+    metrics["finite_strip_definition"] = {
+        "checked_fields": list(finite_strip_keys),
+        "mismatches": finite_strip_mismatches,
+        "passed": finite_strip_passed,
+    }
+    if not finite_strip_passed:
+        failures.append("finite-strip definition")
+
     reference_properties = reference["section_properties"]
     candidate_properties = candidate["section_properties"]
     section_rows = []
@@ -277,6 +302,7 @@ def main() -> int:
         "",
         "| Check | Count | Maximum relative error | Status |",
         "|---|---:|---:|:---:|",
+        f"| Finite-strip definition | {len(finite_strip_keys)} | exact metadata match | {'PASS' if finite_strip_passed else 'FAIL'} |",
         f"| Section properties | {metrics['section_properties']['count']} | {metrics['section_properties']['max_relative_error']:.3e} | {'PASS' if metrics['section_properties']['passed'] else 'FAIL'} |",
     ]
     for case_name in ("axial", "bending"):

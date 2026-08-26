@@ -28,4 +28,5 @@ python3 validation/check_provenance.py \
   --output artifacts/comparison/provenance_check.json
 
 dotnet run --project tests/Cufsm.Tests/Cufsm.Tests.csproj -c Release -- \
-  artifacts/reference/python_reference.json
+  artifacts/reference/python_reference.json \
+  artifacts/matlab/matlab_compiled_reference.json

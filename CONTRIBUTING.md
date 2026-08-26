@@ -10,7 +10,8 @@ Install the .NET 10 SDK, fork and clone the repository, then run:
 dotnet restore CufsmSharp.slnx
 dotnet build CufsmSharp.slnx -c Release --no-restore
 dotnet run --project tests/Cufsm.Tests/Cufsm.Tests.csproj -c Release -- \
-  artifacts/reference/python_reference.json
+  artifacts/reference/python_reference.json \
+  artifacts/matlab/matlab_compiled_reference.json
 ```
 
 The last command is the fast, self-contained regression suite used by CI.
@@ -24,6 +25,14 @@ The optional full audit regenerates the reference from the historical Python pro
 ```
 
 Environment variables documented in `scripts/validate.sh` can point to differently located checkouts or Python executables.
+
+On Apple Silicon macOS, maintainers with the official CUFSM v5.66 standalone and MATLAB Runtime R2025b installed can also regenerate the independent compiled-MATLAB evidence:
+
+```bash
+./scripts/run-matlab-runtime-validation-macos.sh
+```
+
+See `docs/MATLAB_VALIDATION.md` for prerequisites and integrity details. MATLAB and the official compiled application are validation tools only and are not product dependencies.
 
 ## Pull requests
 

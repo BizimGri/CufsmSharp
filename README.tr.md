@@ -55,22 +55,33 @@ Hazır bağımsız uygulamalar [GitHub Releases](https://github.com/BizimGri/Cuf
 
 ## Doğrulama
 
-Değiştirilmemiş tarihsel Python yürütme yolundan üretilen referansa karşı 47 kesit düğümü, 13 kesit özelliği, 94 düğüm gerilmesi, 148 imza-eğrisi noktası ve 1.480 özdeğer karşılaştırıldı.
+Nihai referans, MATLAB R2025b ile derlenmiş resmi Apple Silicon CUFSM v5.66 uygulamasıdır. Uygulama MATLAB Runtime R2025b Update 1 ile çalıştırıldı; resmi derlenmiş bileşendeki gerçek `stripmain` fonksiyonu, GUI’ye ihtiyaç duymadan tarihsel girdilerle doğrudan çağrıldı.
 
-| Kontrol | Karşılaştırılan değer | En büyük bağıl fark | Sonuç |
-|---|---:|---:|:---:|
-| Eksenel imza eğrisi | 74 | %0.003377 | PASS |
-| Bükülme imza eğrisi | 74 | %0.004147 | PASS |
-| Her boydaki ilk 10 mod | 1.480 | %0.005029 | PASS |
-| Kritik mod ve yarım dalga boyu | 4 | aynı ayrık nokta | PASS |
+CUFSM v5.66 etiketi ile güncel `main` (`d16e281`, kaynak sürümü 5.75) aynı `analysis/` Git ağacına sahiptir: `e7f1a1c5e526799ec21ee61caaef3f9989f2ed56`. Aralarında değişmiş hiçbir sayısal analiz dosyası yoktur. Bu nedenle derlenmiş v5.66 sonucu, bu klasik imza-eğrisi yolu için güncel MATLAB analiz çekirdeğini de doğrular. v5.66 sonrasındaki GUI ve yardımcı dosyaların aynı olduğu iddia edilmez.
 
-SciPy ve Math.NET farklı genelleştirilmiş özdeğer yöntemleri kullandığı için bit düzeyinde eşitlik beklenmez. Regresyon toleransı %0.01, gözlenen en büyük fark bunun yaklaşık yarısıdır ve seçilen kritik dalga boylarının hiçbirini değiştirmez.
+| Durum | Karşılaştırma | İmza eğrisi en büyük bağıl fark | İlk 10 mod en büyük bağıl fark | Sonuç |
+|---|---|---:|---:|:---:|
+| Eksenel | Tarihsel Python – MATLAB | %0.001492 | %0.001492 | PASS |
+| Eksenel | CufsmSharp – MATLAB | %0.002694 | %0.002694 | PASS |
+| Bükülme | Tarihsel Python – MATLAB | %0.002312 | %0.002402 | PASS |
+| Bükülme | CufsmSharp – MATLAB | %0.001836 | %0.002627 | PASS |
+
+Toplam 2.960 ikili özdeğer kontrolünün tamamı (74 boy × 10 mod × 2 yükleme × 2 uygulama) %0.01 toleransını geçti. Dört tarihsel yerel/distorsiyonel minimumun yarım dalga boyları MATLAB, Python ve C#’ta aynıdır. MATLAB, SciPy ve Math.NET farklı genelleştirilmiş özdeğer yolları kullandığı için bit düzeyinde eşitlik beklenmez.
+
+![Eksenel MATLAB, Python ve C# karşılaştırması](artifacts/matlab-comparison/matlab_comparison_axial.png)
+
+![Bükülme MATLAB, Python ve C# karşılaştırması](artifacts/matlab-comparison/matlab_comparison_bending.png)
+
+Referans politikası açıktır: C# uygulamasında sonlu şerit denklemleri için MATLAB CUFSM `analysis/` kodu esas alındı; korunacak geometri, gerilmeler, uzunluk dizisi, parametreler ve tarihsel davranış için eski Python uygulaması kullanıldı. Resmi derlenmiş MATLAB bileşeni bağımsız nihai doğrulama kaynağıdır.
+
+Önemli bir girdi ayrıntısı vardır: uygulamanın `Material` nesnesinde `E = 210.000 MPa` bulunurken `BucklingAnalysis.py`, sonlu şerit çözüm satırında ayrıca `E = 29.500 ksi` ve `ν = 0.3` değerlerini sabitler. CufsmSharp kasıtlı olarak bu çözüm sabitlerini kullanır ve JSON çıktısına yazar.
 
 Kaydedilmiş referansa karşı C# regresyon testi:
 
 ```bash
 dotnet run --project tests/Cufsm.Tests/Cufsm.Tests.csproj -c Release -- \
-  artifacts/reference/python_reference.json
+  artifacts/reference/python_reference.json \
+  artifacts/matlab/matlab_compiled_reference.json
 ```
 
 Üç kaynak deponun kardeş klasörlerde olduğu tam doğrulama zinciri:
@@ -79,7 +90,7 @@ dotnet run --project tests/Cufsm.Tests/Cufsm.Tests.csproj -c Release -- \
 ./scripts/validate.sh
 ```
 
-Tam inceleme için [ayrıntılı Türkçe rapora](docs/REPORT_TR.md), kısa İngilizce özet için [Validation](docs/VALIDATION.md) belgesine bakın.
+Tam inceleme için [ayrıntılı Türkçe rapora](docs/REPORT_TR.md), [MATLAB doğrulama ayrıntılarına](docs/MATLAB_VALIDATION.md) ve İngilizce [Validation](docs/VALIDATION.md) belgesine bakın. Makine-okunur sonuçlar ile grafikler [`artifacts/matlab/`](artifacts/matlab/) ve [`artifacts/matlab-comparison/`](artifacts/matlab-comparison/) altındadır.
 
 ## Kapsam ve sınırlar
 

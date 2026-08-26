@@ -61,6 +61,12 @@ def git_show(repository: Path, spec: str) -> str:
     )
 
 
+def git_output(repository: Path, *arguments: str) -> str:
+    return subprocess.check_output(
+        ["git", *arguments], cwd=repository, text=True, stderr=subprocess.DEVNULL
+    ).strip()
+
+
 def find_matching_commit(repository: Path, filename: str, target: str) -> str | None:
     commits = subprocess.check_output(
         ["git", "log", "--all", "--format=%H", "--", f"pycufsm/{filename}"],
@@ -110,6 +116,29 @@ def main() -> int:
         "BC_I1_5",
         "stresgen",
     }
+    matlab_release_tag = "v5.66"
+    matlab_release_commit = git_output(args.matlab, "rev-parse", matlab_release_tag)
+    matlab_current_commit = git_output(args.matlab, "rev-parse", "HEAD")
+    matlab_release_analysis_tree = git_output(
+        args.matlab, "rev-parse", f"{matlab_release_tag}:analysis"
+    )
+    matlab_current_analysis_tree = git_output(args.matlab, "rev-parse", "HEAD:analysis")
+    matlab_analysis_changes = git_output(
+        args.matlab,
+        "diff",
+        "--name-only",
+        f"{matlab_release_tag}..HEAD",
+        "--",
+        "analysis",
+    ).splitlines()
+    matlab_analysis_identical = (
+        matlab_release_analysis_tree == matlab_current_analysis_tree
+        and not matlab_analysis_changes
+    )
+    release_stripmain = git_show(
+        args.matlab, f"{matlab_release_tag}:analysis/stripmain.m"
+    )
+    current_stripmain = git_show(args.matlab, "HEAD:analysis/stripmain.m")
     payload = {
         "passed": (
             all(item["matching_pycufsm_history_commit"] for item in comparisons)
@@ -117,6 +146,7 @@ def main() -> int:
             and "from FSA.pycufsm.preprocess import stress_gen" in buckling_source
             and bool(re.search(r"primarily a port of CUFSM", readme, re.IGNORECASE))
             and expected_matlab_functions.issubset(matlab_functions)
+            and matlab_analysis_identical
         ),
         "chain": {
             "eurocode_imports_vendored_pycufsm": (
@@ -129,6 +159,23 @@ def main() -> int:
                 re.search(r"primarily a port of CUFSM", readme, re.IGNORECASE)
             ),
             "matlab_core_functions_present": sorted(expected_matlab_functions & matlab_functions),
+            "matlab_compiled_release_vs_current": {
+                "release_tag": matlab_release_tag,
+                "release_commit": matlab_release_commit,
+                "current_commit": matlab_current_commit,
+                "release_analysis_tree": matlab_release_analysis_tree,
+                "current_analysis_tree": matlab_current_analysis_tree,
+                "analysis_tree_identical": matlab_analysis_identical,
+                "changed_analysis_files": matlab_analysis_changes,
+                "release_stripmain_sha256": digest(release_stripmain),
+                "current_stripmain_sha256": digest(current_stripmain),
+                "stripmain_identical": release_stripmain == current_stripmain,
+                "scope_note": (
+                    "The validation supplies prop/node/elem/lengths/stresses directly "
+                    "to stripmain, so post-release GUI/template/preprocessor changes "
+                    "are outside this numerical comparison."
+                ),
+            },
         },
         "copied_module_comparisons": comparisons,
     }

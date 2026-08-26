@@ -13,6 +13,19 @@
   },
   "failures": [],
   "metrics": {
+    "finite_strip_definition": {
+      "checked_fields": [
+        "elastic_modulus_ksi",
+        "poisson_ratio",
+        "shear_modulus_ksi",
+        "boundary_condition",
+        "longitudinal_terms_per_length",
+        "eigenvalue_count",
+        "half_wavelength_unit"
+      ],
+      "mismatches": [],
+      "passed": true
+    },
     "section_properties": {
       "count": 13,
       "max_absolute_error": 5.960464477539063e-08,

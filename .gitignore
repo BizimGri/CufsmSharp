@@ -12,6 +12,7 @@ __pycache__/
 *.nupkg
 *.snupkg
 artifacts/.matplotlib/
+artifacts/matlab-output/
 publish/
 dist/
 .DS_Store

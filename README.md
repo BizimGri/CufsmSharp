@@ -56,22 +56,33 @@ Prebuilt self-contained binaries are available from [GitHub Releases](https://gi
 
 ## Validation result
 
-The committed regression reference was generated from the unchanged historical Python execution path. CufsmSharp compares 47 section nodes, 13 section properties, 94 nodal stresses, 148 signature points, and 1,480 eigenvalues.
+The final reference is the official Apple-silicon CUFSM v5.66 standalone, compiled with MATLAB R2025b and executed with MATLAB Runtime R2025b Update 1. The packaged `stripmain` function was called directly with the exact historical inputs, avoiding the GUI while still executing the official compiled CUFSM component.
 
-| Check | Compared values | Maximum relative difference | Result |
-|---|---:|---:|:---:|
-| Axial signature curve | 74 | 0.003377% | PASS |
-| Bending signature curve | 74 | 0.004147% | PASS |
-| First 10 modes at every length | 1,480 | 0.005029% | PASS |
-| Critical mode and half-wavelength | 4 | same sampled point | PASS |
+The v5.66 Git tag and current CUFSM `main` (`d16e281`, source version 5.75) have the exact same `analysis/` Git tree, `e7f1a1c5e526799ec21ee61caaef3f9989f2ed56`; there are no changed numerical-analysis files between them. Therefore, for this classical signature-curve path, the compiled v5.66 run also validates the current MATLAB analysis core. GUI and helper changes after v5.66 are not claimed to be identical.
 
-Bitwise identity is not expected because SciPy and Math.NET use different generalized-eigenvalue implementations. The regression tolerance is 0.01%; the largest observed difference is roughly half that tolerance and does not change any selected critical half-wavelength.
+| Case | Comparison | Signature max relative difference | First 10 modes max relative difference | Result |
+|---|---|---:|---:|:---:|
+| Axial | Historical Python vs MATLAB | 0.001492% | 0.001492% | PASS |
+| Axial | CufsmSharp vs MATLAB | 0.002694% | 0.002694% | PASS |
+| Bending | Historical Python vs MATLAB | 0.002312% | 0.002402% | PASS |
+| Bending | CufsmSharp vs MATLAB | 0.001836% | 0.002627% | PASS |
+
+All 2,960 pairwise eigenvalue checks (74 lengths × 10 modes × 2 cases × 2 implementations) pass the 0.01% tolerance. The four historical local/distortional minima occur at the same sampled half-wavelengths in MATLAB, Python, and C#. Bitwise identity is not expected because MATLAB, SciPy, and Math.NET use different generalized-eigenvalue implementations.
+
+![Axial MATLAB, Python, and C# comparison](artifacts/matlab-comparison/matlab_comparison_axial.png)
+
+![Bending MATLAB, Python, and C# comparison](artifacts/matlab-comparison/matlab_comparison_bending.png)
+
+Implementation source policy is explicit: MATLAB CUFSM `analysis/` supplied the governing finite-strip equations; the historical Python application supplied the exact geometry, stresses, sampled lengths, parameters, and behavior to preserve. The official compiled MATLAB run is the independent final oracle.
+
+One subtle input detail matters: the application's `Material` object contains `E = 210,000 MPa`, but `BucklingAnalysis.py` separately hard-codes the finite-strip row to `E = 29,500 ksi` and `ν = 0.3`. CufsmSharp intentionally reproduces those solver constants and records them in every JSON result.
 
 Run the self-contained C# regression test with:
 
 ```bash
 dotnet run --project tests/Cufsm.Tests/Cufsm.Tests.csproj -c Release -- \
-  artifacts/reference/python_reference.json
+  artifacts/reference/python_reference.json \
+  artifacts/matlab/matlab_compiled_reference.json
 ```
 
 The complete source-to-source validation additionally needs sibling checkouts of all three upstream repositories and the pinned historical Python environment:
@@ -80,7 +91,7 @@ The complete source-to-source validation additionally needs sibling checkouts of
 ./scripts/validate.sh
 ```
 
-See [Validation](docs/VALIDATION.md) for the English summary and [the detailed Turkish report](docs/REPORT_TR.md) for the full audit.
+See [Validation](docs/VALIDATION.md), [MATLAB validation details](docs/MATLAB_VALIDATION.md), and [the detailed Turkish report](docs/REPORT_TR.md). Machine-readable evidence and plots are under [`artifacts/matlab/`](artifacts/matlab/) and [`artifacts/matlab-comparison/`](artifacts/matlab-comparison/).
 
 ## Scope and limitations
 
